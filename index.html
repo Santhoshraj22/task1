@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>eGov Foundation – Digital Transformation in Public Service</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --egov-orange: #F5821F;
+      --egov-teal: #1AACAC;
+      --egov-navy: #0B1F42;
+      --egov-blue: #1A4B8C;
+      --egov-light: #F5F7FA;
+      --egov-cyan: #00B4D8;
+      --text-dark: #0B1F42;
+      --text-muted: #5A6577;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text-dark);
+      overflow-x: hidden;
+      background: #fff;
+    }
+
+    /*  Navbar  */
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      padding: 0.6rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .navbar-brand img { height: 38px; }
+    .navbar .nav-link {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-dark) !important;
+      padding: 0.4rem 0.75rem !important;
+      transition: color 0.2s;
+    }
+    .navbar .nav-link:hover { color: var(--egov-orange) !important; }
+    .navbar .nav-link .bi { font-size: 0.7rem; margin-left: 2px; }
+    .topbar {
+      background: var(--egov-navy);
+      font-size: 0.8rem;
+      color: #cdd6e5;
+      padding: 5px 0;
+    }
+    .topbar a { color: #cdd6e5; text-decoration: none; }
+    .topbar a:hover { color: #fff; }
+    .lang-btn {
+      background: none; border: 1px solid #5a7099;
+      color: #cdd6e5; font-size: 0.78rem;
+      padding: 2px 10px; border-radius: 3px; cursor: pointer;
+    }
+
+    /*  HERO  */
+    .hero-section {
+      background: #fff;
+      overflow: hidden;
+      padding: 60px 0 0;
+      position: relative;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(135deg, #e8f4fd 0%, #b8dff5 40%, #7ec8e3 100%);
+      clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+    .hero-section .container { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block;
+      background: #e6f3fb;
+      color: var(--egov-blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+    .hero-section h1 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--egov-navy);
+      margin-bottom: 6px;
+    }
+    .hero-section h1 strong {
+      font-weight: 800;
+      color: var(--egov-navy);
+    }
+    .hero-section h1 .accent { color: var(--egov-blue); }
+    .hero-section p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+    .btn-primary-egov {
+      background: var(--egov-teal);
+      color: #fff;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary-egov:hover {
+      background: #14929a;
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26,172,172,0.35);
+    }
+    .btn-outline-egov {
+      background: transparent;
+      color: var(--egov-navy);
+      border: 1.5px solid #c0cfe0;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-outline-egov:hover {
+      border-color: var(--egov-teal);
+      color: var(--egov-teal);
+      transform: translateY(-2px);
+    }
+    .hero-img-wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 420px;
+    }
+    .hero-img-wrap img {
+      height: 400px;
+      object-fit: cover;
+      border-radius: 0;
+      filter: grayscale(20%);
+      mix-blend-mode: multiply;
+    }
+
+    /*  STATS BAND  */
+    .stats-band {
+      background: var(--egov-navy);
+      color: #fff;
+      padding: 56px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("https://placehold.co/1600x600/0B1F42/0B1F42");
+      opacity: 0.12;
+      background-size: cover;
+      background-position: center;
+    }
+    .stats-band .big-number {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: #fff;
+    }
+    .stats-band .big-label {
+      font-size: 0.85rem;
+      color: #a0bcd8;
+      margin-top: 6px;
+      max-width: 260px;
+    }
+    .stats-band .stat-sub {
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: #fff;
+    }
+    .stats-band .stat-sub-label {
+      font-size: 0.82rem;
+      color: #a0bcd8;
+    }
+
+    /*  BOLD APPROACHES */
+    .bold-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+    .bold-section .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--egov-teal);
+      margin-bottom: 10px;
+    }
+    .bold-section h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      font-weight: 400;
+      color: var(--egov-navy);
+      margin-bottom: 40px;
+    }
+    .bold-section h2 strong { font-weight: 800; }
+    .domain-list { list-style: none; padding: 0; margin: 0; }
+    .domain-list li {
+      border: 1.5px solid #dde5f0;
+      border-radius: 8px;
+      padding: 13px 20px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .domain-list li.active,
+    .domain-list li:hover {
+      background: var(--egov-teal);
+      border-color: var(--egov-teal);
+      color: #fff;
+    }
+    .domain-list li .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .impact-card {
+      border-radius: 12px;
+      overflow: hidden;
+      color: #fff;
+      padding: 32px 28px;
+      height: 100%;
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .impact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+    .impact-card.teal { background: linear-gradient(135deg, #1AACAC, #14929a); }
+    .impact-card.navy { background: linear-gradient(135deg, #1A4B8C, #0B1F42); }
+    .impact-card .card-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .impact-card .card-desc {
+      font-size: 0.85rem;
+      opacity: 0.88;
+      margin-bottom: 18px;
+    }
+    .impact-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    .btn-card {
+      background: rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-card:hover { background: rgba(255,255,255,0.35); color: #fff; }
+
+    /*  20 YEARS / SUSTAINING CHANGE  */
+    .sustain-section {
+      background: var(--egov-light);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .sustain-section h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 400;
+      color: var(--egov-navy);
+      margin-bottom: 16px;
+    }
+    .sustain-section h2 strong { font-weight: 800; }
+    .sustain-section p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .video-thumb {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .video-thumb:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.14); }
+    .video-thumb img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .video-thumb .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px; height: 48px;
+      background: rgba(245,130,31,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .video-thumb:hover .play-btn { background: var(--egov-orange); transform: translate(-50%,-50%) scale(1.1); }
+    .video-thumb .caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.6));
+      color: #fff; font-size: 0.82rem; font-weight: 500;
+      padding: 24px 14px 12px;
+    }
+    .btn-about {
+      border: 1.5px solid var(--egov-navy);
+      color: var(--egov-navy);
+      padding: 11px 28px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+      margin-top: 36px;
+    }
+    .btn-about:hover {
+      background: var(--egov-navy);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /*  DIGIT SECTION  */
+    .digit-section {
+      background: var(--egov-navy);
+      padding: 70px 0;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .digit-section::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: rgba(26,172,172,0.08);
+      pointer-events: none;
+    }
+    .digit-logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .digit-logo .dots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      width: 24px;
+    }
+    .digit-logo .dot-g { width: 10px; height: 10px; border-radius: 50%; }
+    .digit-logo .dot-g:nth-child(1) { background: #F5821F; }
+    .digit-logo .dot-g:nth-child(2) { background: #1AACAC; }
+    .digit-logo .dot-g:nth-child(3) { background: #1AACAC; }
+    .digit-logo .dot-g:nth-child(4) { background: #F5821F; }
+    .digit-sub { font-size: 0.75rem; color: #8aabcf; margin-bottom: 22px; letter-spacing: 0.04em; }
+    .digit-section h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .digit-section h2 strong { font-weight: 800; }
+    .digit-section p { color: #a0bcd8; font-size: 0.92rem; line-height: 1.75; max-width: 500px; margin-bottom: 28px; }
+    .digit-section .hero-img-person {
+      position: absolute;
+      right: 8%;
+      bottom: 0;
+      height: 420px;
+      object-fit: cover;
+      mix-blend-mode: luminosity;
+      opacity: 0.7;
+    }
+    .btn-explore {
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 11px 26px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-explore:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.7);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /*  LATEST AT EGOV  */
+    .latest-section { padding: 80px 0; background: #fff; }
+    .latest-section h2 {
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      font-weight: 400;
+      color: var(--egov-navy);
+      margin-bottom: 28px;
+    }
+    .latest-section h2 strong { font-weight: 800; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+    .filter-tab {
+      padding: 7px 18px;
+      border-radius: 30px;
+      border: 1.5px solid #dde5f0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--egov-teal);
+      border-color: var(--egov-teal);
+      color: #fff;
+    }
+    .article-card {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #eaeff6;
+      transition: transform 0.25s, box-shadow 0.25s;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    .article-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+    .article-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .article-card .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .article-card h5 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--egov-navy);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .article-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .article-meta .sep { opacity: 0.4; }
+    .tag-pill {
+      display: inline-block;
+      background: #eef3fb;
+      color: var(--egov-blue);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin: 2px 2px 2px 0;
+    }
+    .see-all-btn {
+      background: var(--egov-teal);
+      color: #fff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, transform 0.2s;
+      margin-top: 36px;
+    }
+    .see-all-btn:hover {
+      background: #14929a;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /*  SUPPORTERS  */
+    .supporters-section {
+      background: var(--egov-light);
+      padding: 60px 0;
+    }
+    .supporters-section h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 400;
+      color: var(--egov-navy);
+      margin-bottom: 44px;
+    }
+    .supporters-section h2 strong { font-weight: 800; }
+    .supporter-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid #eaeff6;
+      height: 80px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .supporter-logo:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+    }
+    .supporter-logo span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #5a6577;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    /*  FOOTER  */
+    footer {
+      background: #e8edf4;
+      padding: 52px 0 0;
+    }
+    .footer-brand .egov-logo-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--egov-orange);
+      letter-spacing: -1px;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 250px;
+      line-height: 1.6;
+    }
+    .social-icons { display: flex; gap: 10px; margin-top: 18px; }
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1.5px solid #dde5f0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-icon:hover {
+      background: var(--egov-orange);
+      border-color: var(--egov-orange);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .footer-col h6 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--egov-navy);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; padding: 0; margin: 0; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--egov-orange); }
+    .subscribe-box {
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #dde5f0;
+      padding: 18px 18px;
+    }
+    .subscribe-box p {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .subscribe-input {
+      display: flex;
+      border: 1.5px solid #dde5f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .subscribe-input input {
+      flex: 1;
+      border: none;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-family: "DM Sans", sans-serif;
+      outline: none;
+    }
+    .subscribe-input button {
+      background: var(--egov-orange);
+      border: none;
+      color: #fff;
+      padding: 9px 16px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .subscribe-input button:hover { background: #d96e10; }
+    .footer-bottom {
+      background: var(--egov-navy);
+      color: #8aabcf;
+      font-size: 0.8rem;
+      padding: 14px 0;
+      margin-top: 44px;
+    }
+    .footer-bottom a { color: #8aabcf; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s ease both; }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.22s; }
+    .fade-up-3 { animation-delay: 0.34s; }
+    .fade-up-4 { animation-delay: 0.46s; }
+
+    /*  RESPONSIVE  */
+    @media (max-width: 991px) {
+      .hero-section::before { width: 100%; clip-path: none; opacity: 0.3; }
+      .hero-img-wrap { height: 260px; }
+      .hero-img-wrap img { height: 250px; }
+      .digit-section .hero-img-person { display: none; }
+      .stats-band .big-number { font-size: 3.5rem; }
+    }
+    @media (max-width: 576px) {
+      .filter-tabs { gap: 6px; }
+      .filter-tab { font-size: 0.8rem; padding: 6px 13px; }
+      .hero-section { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <div class="container d-flex justify-content-end align-items-center gap-3">
+      <a href="#">Events</a>
+      <a href="#">Contact us</a>
+      <button class="lang-btn">🇬🇧 ENG ▾</button>
+      
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span style="font-size:1.7rem;font-weight:800;color:var(--egov-orange);letter-spacing:-1px;">e<span style="color:var(--egov-navy);">GOV</span></span>
+        <span style="font-size:0.62rem;color:var(--text-muted);font-weight:500;line-height:1.2;max-width:70px;">FOUNDATION</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+          <li class="nav-item"><a class="nav-link" href="#">About Us <i class="bi bi-chevron-down"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Areas of work <i class="bi bi-chevron-down"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Products & Solutions <i class="bi bi-chevron-down"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Our Platform <i class="bi bi-chevron-down"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Ecosystem <i class="bi bi-chevron-down"></i></a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Resources <i class="bi bi-chevron-down"></i></a></li>
+          <li class="nav-item ms-2"><a href="#" class="d-flex align-items-center" style="color:var(--text-dark);"><i class="bi bi-search fs-5"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION  -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-end g-4">
+        <div class="col-lg-6 pb-5">
+          <div class="fade-up fade-up-1">
+            <span class="hero-tag">20 Years of Impact</span>
+          </div>
+          <h1 class="fade-up fade-up-2">
+            20 years of digital<br>
+            transformation in<br>
+            public service delivery<br>
+            <strong class="accent">It's possible.</strong>
+          </h1>
+          <p class="fade-up fade-up-3">
+            Catalysts. Ecosystem enablers. Problem Solvers. At eGov, we're driven by the power of open digital infrastructure and ecosystems at scale. We help governments deliver accessible, inclusive and transparent services to every citizen.
+          </p>
+          <div class="d-flex flex-wrap gap-3 fade-up fade-up-4">
+            <a href="#" class="btn-primary-egov">Our Approach</a>
+            <a href="#" class="btn-outline-egov">Our Impact</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-img-wrap">
+            <img src="https://placehold.co/520x420/aed6ee/ffffff?text=Citizens" alt="Citizens using digital services"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND  -->
+  <section class="stats-band">
+    <div class="container position-relative" style="z-index:1;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-5">
+          <div class="big-number">1,000,000+</div>
+          <p class="big-label">Citizens availing public services through eGov's Digital Public Goods (DPGs)</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-4">
+            <div class="col-sm-4 text-center text-sm-start">
+              <div class="stat-sub">1.1 Billion+</div>
+              <div class="stat-sub-label">Public services delivered</div>
+            </div>
+            <div class="col-sm-4 text-center">
+              <div class="stat-sub">50+</div>
+              <div class="stat-sub-label">Partners from technology, governments and NGOs</div>
+            </div>
+            <div class="col-sm-4 text-center text-sm-end">
+              <div class="stat-sub">20 Yrs</div>
+              <div class="stat-sub-label">Reimagining citizen services</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  BOLD APPROACHES  -->
+  <section class="bold-section">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+          <div class="section-label">Our Focus Areas</div>
+          <h2>Big problems need<br><strong>bold approaches</strong></h2>
+          <ul class="domain-list">
+            <li class="active"><span class="dot"></span> Public Health</li>
+            <li><span class="dot"></span> Public Finance</li>
+            <li><span class="dot"></span> Local Governance</li>
+            <li><span class="dot"></span> Water &amp; Sanitation</li>
+          </ul>
+        </div>
+        <div class="col-lg-8">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="impact-card teal">
+                <div class="card-number">210+</div>
+                <div class="card-desc">Cities LIVE with 100BedICU across India</div>
+                <img src="https://placehold.co/380x140/ffffff/1AACAC?text=Hospital+ICU" alt="Hospital ICU"/>
+                <br><a href="#" class="btn-card mt-3">Read More</a>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="impact-card navy">
+                <div class="card-number">2 Bn</div>
+                <div class="card-desc">COVID-19 vaccination certificates issued</div>
+                <img src="https://placehold.co/380x140/1A4B8C/8aabcf?text=COVID+Vaccination" alt="Vaccination"/>
+                <br><a href="#" class="btn-card mt-3">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  SUSTAINING CHANGE  -->
+  <section class="sustain-section">
+    <div class="container">
+      <p style="font-size:0.8rem;color:var(--egov-teal);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Our Story</p>
+      <h2>20 years of reimagining for citizens and<br><strong>sustaining change</strong></h2>
+      <p>
+        Technology is powerful, but is only one piece of the puzzle when it comes to improving the quality of life for every citizen. To have sustainable impact at scale, the collective energy of local networks to solve local problems needs to be tapped into. Our partners and volunteers bring this collective energy to life. The ecosystem already exists; our task is to listen and amplify their efforts. For 20 years, we've been turning small steps into lasting, meaningful change, so that no citizen is left behind.
+      </p>
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="video-thumb">
+            <img src="https://placehold.co/500x180/d0dbe8/5a6577?text=Video+Thumbnail" alt="Video 1"/>
+            <div class="play-btn"><i class="bi bi-play-fill"></i></div>
+            <div class="caption">Leveraging technology for sustainable development</div>
+          </div>
+        </div>
+        <div class="col-md-5 col-lg-4">
+          <div class="video-thumb">
+            <img src="https://placehold.co/500x180/c5d8e8/4a5a70?text=Video+Thumbnail" alt="Video 2"/>
+            <div class="play-btn"><i class="bi bi-play-fill"></i></div>
+            <div class="caption">Digitising civic services for citizens life</div>
+          </div>
+        </div>
+      </div>
+      <div><a href="#" class="btn-about">About Us</a></div>
+    </div>
+  </section>
+
+  <!-- DIGIT SECTION  -->
+  <section class="digit-section">
+    <div class="container position-relative" style="z-index:1;">
+      <div class="row">
+        <div class="col-lg-7">
+          <div class="digit-logo">
+            <div class="dots">
+              <div class="dot-g"></div>
+              <div class="dot-g"></div>
+              <div class="dot-g"></div>
+              <div class="dot-g"></div>
+            </div>
+            DIGIT
+          </div>
+          <div class="digit-sub">by eGov Foundation</div>
+          <h2>Our open source<br><strong>technology-for-good<br>platform</strong></h2>
+          <p>
+            DIGIT, short for Digital Infrastructure for Governance, Inclusion and Transformation, is eGov's open-source platform with reusable building blocks and shared data registries that can be used to build solutions in multiple sectors.
+          </p>
+          <a href="#" class="btn-explore">Explore the platform</a>
+        </div>
+        <div class="col-lg-5 d-none d-lg-flex align-items-end justify-content-center">
+          <img src="https://placehold.co/380x400/0B1F42/1AACAC?text=Platform+User" alt="Platform user"
+               style="border-radius:12px 12px 0 0;height:380px;object-fit:cover;mix-blend-mode:luminosity;opacity:0.55;"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  LATEST AT EGOV  -->
+  <section class="latest-section">
+    <div class="container">
+      <h2>Latest at <strong>eGov</strong></h2>
+      <div class="filter-tabs">
+        <a href="#" class="filter-tab active">What's New</a>
+        <a href="#" class="filter-tab">Articles</a>
+        <a href="#" class="filter-tab">Whitepapers</a>
+        <a href="#" class="filter-tab">Case Studies</a>
+        <a href="#" class="filter-tab">Strategy Papers</a>
+        <a href="#" class="filter-tab">News &amp; Media</a>
+        <a href="#" class="filter-tab">Videos</a>
+        <a href="#" class="filter-tab">Newsletter</a>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="article-card">
+            <img src="https://placehold.co/600x180/e8d0b0/5a4020?text=Urban+Digital" alt="Article 1"/>
+            <div class="card-body">
+              <div class="article-meta">
+                <span>Matthews P Joseph</span><span class="sep">•</span>
+                <span>+2 more</span><span class="sep">|</span>
+                <span>13 Mar 2026</span>
+              </div>
+              <h5>State-led Urban Digital Transformation</h5>
+              <div>
+                <span class="tag-pill">Odisha</span>
+                <span class="tag-pill">Kerala</span>
+                <span class="tag-pill">Local Governance</span>
+                <span class="tag-pill">Andhra Pradesh</span>
+                <span class="tag-pill">Punjab</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="article-card">
+            <img src="https://placehold.co/600x180/c0dde8/1a4b6a?text=DOT+Newsletter" alt="Article 2"/>
+            <div class="card-body">
+              <div class="article-meta">
+                <span>eGov Foundation</span><span class="sep">•</span>
+                <span>+2 more</span><span class="sep">|</span>
+                <span>20 Jan 2026</span>
+              </div>
+              <h5>DOT – A DIGIT QUARTERLY NEWSLETTER</h5>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="article-card">
+            <img src="https://placehold.co/600x180/d0e8d0/204a20?text=DOT+2025" alt="Article 3"/>
+            <div class="card-body">
+              <div class="article-meta">
+                <span>eGov Foundation</span><span class="sep">•</span>
+                <span>+3 More</span><span class="sep">|</span>
+                <span>30 Dec 2025</span>
+              </div>
+              <h5>DOT 2025 | TOP STORIES OF PARTNERSHIPS &amp; IMPACT</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div><a href="#" class="see-all-btn">See all</a></div>
+    </div>
+  </section>
+
+  <!-- SUPPORTERS  -->
+  <section class="supporters-section">
+    <div class="container">
+      <h2>Our <strong>Supporters</strong></h2>
+      <div class="row g-3 align-items-center justify-content-center">
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="supporter-logo">
+            <span>CO<br><small style="font-weight:400;font-size:0.7rem;">Collective</small></span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="supporter-logo">
+            <span style="font-size:0.78rem;">Bill &amp; Melinda<br>GATES Foundation</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="supporter-logo">
+            <span>TATA TRUSTS</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="supporter-logo">
+            <span style="color:var(--egov-teal);font-size:0.82rem;">⟳ THE<br>GLOBAL FUND</span>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="supporter-logo">
+            <span style="font-size:0.78rem;">NANDAN<br>NILEKANI Foundation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--  FOOTER  -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3 footer-brand">
+          <div class="egov-logo-text">e<span style="color:var(--egov-navy);">GOV</span></div>
+          <p>Catalysing digital transformation in public service delivery at speed &amp; scale.</p>
+          <div class="social-icons">
+            <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="row g-4">
+            <div class="col footer-col">
+              <h6>Useful Links</h6>
+              <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Our Impact</a></li>
+                <li><a href="#">DIGIT Sandbox</a></li>
+              </ul>
+            </div>
+            <div class="col footer-col">
+              <ul style="margin-top:38px;">
+                <li><a href="#">Our People</a></li>
+                <li><a href="#">Financials</a></li>
+                <li><a href="#">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 footer-col">
+          <h6>Subscribe Now</h6>
+          <div class="subscribe-box">
+            <p>Receive regular updates of our monthly newsletter DOT – in your inbox.</p>
+            <div class="subscribe-input">
+              <input type="email" placeholder="Enter your email"/>
+              <button><i class="bi bi-send-fill"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom mt-0">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span>©2024, eGov. All Rights Reserved.</span>
+        <div class="d-flex gap-3">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms and Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Filter tabs toggle
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      });
+    });
+
+    // Domain list toggle
+    document.querySelectorAll('.domain-list li').forEach(li => {
+      li.addEventListener('click', () => {
+        document.querySelectorAll('.domain-list li').forEach(i => i.classList.remove('active'));
+        li.classList.add('active');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.article-card, .impact-card, .supporter-logo, .video-thumb').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
